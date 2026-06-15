@@ -1,0 +1,32 @@
+/*======================================================
+Ejercicio 3: Consulta de Clima Local
+=======================================================*/
+const consultarClima = (ciudad) => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(
+                {
+                    temperatura: "24°C",
+                    condicion: "Soleado"
+                }
+            );
+        }, 1500);
+    });
+
+};
+
+/*======================================================
+CONSUMIR USANDO FORMA MODERNA CON EL ASYN/AWAIT
+=======================================================*/
+async function mostrarClima(ciudad){
+    try {
+        console.log(`Consultado...`)
+        const resultado = await consultarClima(ciudad);
+        console.log(`Clima de la ciudad ${ciudad}`);
+        console.log(resultado);
+    } catch (error) {
+        console.log(`Error al consultar info clima: ${error}`);
+    }
+}
+mostrarClima("UIO");
+
