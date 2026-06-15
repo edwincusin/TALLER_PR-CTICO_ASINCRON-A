@@ -1,6 +1,4 @@
 //Ejercicio 1: Simulador de Retiro de Cajero Automático (ATM)
-
-
 const retirarDinero = (monto) => {
     let saldoSimulado = 500;
     return new Promise((resolve,reject) => {
@@ -22,7 +20,15 @@ const retirarDinero = (monto) => {
 /*==================================================================
     Comsumir promesa - forma tradicional
 =====================================================================*/
+//true = resolve || PRUEBAS
 retirarDinero(200)
+    .then((resultado) => {console.log(resultado);
+    })
+    .catch((error) => {console.log(error);
+    })
+
+//false=reject. || PRUEBAS
+retirarDinero(600)
     .then((resultado) => {console.log(resultado);
     })
     .catch((error) => {console.log(error);
